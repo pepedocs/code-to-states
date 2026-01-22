@@ -1,5 +1,10 @@
-// Nodelink Controller State Machine - Pure State Graph
-// Generated from: pkg/controller/nodelink/nodelink_controller.go
+// ============================================================================
+// Generated from: machine-api-operator repository
+// Git SHA: 709f4c31caae6ea3a321b4d45bfe37319053bd84
+// Git Short: 709f4c31c
+// Commit: 2025-02-27 20:05:26 +0000 Merge pull request #1335 from theobarberbany/update-gcp-permissions
+// ============================================================================
+
 //
 // Purpose: Links Kubernetes Nodes to Machine resources by matching ProviderID or IP
 // Sets NodeRef on Machine and propagates Machine labels/annotations/taints to Node
@@ -15,6 +20,7 @@
 // Entry states
 CREATE (initial:State {
   controller: "nodelink_controller",
+  git_sha: "709f4c31c",
   label: "Initial",
   name: "Node Event Received",
   description: "Reconcile triggered by Node or Machine event",
@@ -23,6 +29,7 @@ CREATE (initial:State {
 
 CREATE (fetchingNode:State {
   controller: "nodelink_controller",
+  git_sha: "709f4c31c",
   label: "Fetch Node",
   name: "Fetching Node Resource",
   description: "Retrieving Node from cluster",
@@ -32,6 +39,7 @@ CREATE (fetchingNode:State {
 // Node lookup states
 CREATE (findingMachineByProvider:State {
   controller: "nodelink_controller",
+  git_sha: "709f4c31c",
   label: "Find by ProviderID",
   name: "Finding Machine by ProviderID",
   description: "Looking up Machine using Node's ProviderID",
@@ -40,6 +48,7 @@ CREATE (findingMachineByProvider:State {
 
 CREATE (findingMachineByIP:State {
   controller: "nodelink_controller",
+  git_sha: "709f4c31c",
   label: "Find by IP",
   name: "Finding Machine by Internal IP",
   description: "Fallback: Looking up Machine using Node's internal IP",
@@ -49,6 +58,7 @@ CREATE (findingMachineByIP:State {
 // NodeRef update states
 CREATE (updatingNodeRef:State {
   controller: "nodelink_controller",
+  git_sha: "709f4c31c",
   label: "Update NodeRef",
   name: "Updating Machine NodeRef",
   description: "Setting Machine.Status.NodeRef to link Machine to Node",
@@ -57,6 +67,7 @@ CREATE (updatingNodeRef:State {
 
 CREATE (checkingNodeDeletion:State {
   controller: "nodelink_controller",
+  git_sha: "709f4c31c",
   label: "Check Node Deletion",
   name: "Checking If Node Being Deleted",
   description: "Checking if Node has DeletionTimestamp set",
@@ -66,6 +77,7 @@ CREATE (checkingNodeDeletion:State {
 // Node update states
 CREATE (copyingAnnotations:State {
   controller: "nodelink_controller",
+  git_sha: "709f4c31c",
   label: "Copy Annotations",
   name: "Copying Machine Annotations to Node",
   description: "Propagating Machine.Spec.Annotations to Node",
@@ -74,6 +86,7 @@ CREATE (copyingAnnotations:State {
 
 CREATE (copyingLabels:State {
   controller: "nodelink_controller",
+  git_sha: "709f4c31c",
   label: "Copy Labels",
   name: "Copying Machine Labels to Node",
   description: "Propagating Machine.Spec.Labels to Node",
@@ -82,6 +95,7 @@ CREATE (copyingLabels:State {
 
 CREATE (addingTaints:State {
   controller: "nodelink_controller",
+  git_sha: "709f4c31c",
   label: "Add Taints",
   name: "Adding Machine Taints to Node",
   description: "Propagating Machine.Spec.Taints to Node",
@@ -90,6 +104,7 @@ CREATE (addingTaints:State {
 
 CREATE (checkingNodeChanged:State {
   controller: "nodelink_controller",
+  git_sha: "709f4c31c",
   label: "Check Changes",
   name: "Checking If Node Changed",
   description: "Comparing original Node with modified Node",
@@ -98,6 +113,7 @@ CREATE (checkingNodeChanged:State {
 
 CREATE (updatingNode:State {
   controller: "nodelink_controller",
+  git_sha: "709f4c31c",
   label: "Update Node",
   name: "Updating Node Resource",
   description: "Persisting Node annotations, labels, and taints",
@@ -107,6 +123,7 @@ CREATE (updatingNode:State {
 // Terminal states
 CREATE (completed:State {
   controller: "nodelink_controller",
+  git_sha: "709f4c31c",
   label: "Completed",
   name: "Reconciliation Completed",
   description: "Node and Machine successfully linked and synced",
@@ -116,6 +133,7 @@ CREATE (completed:State {
 
 CREATE (notFound:State {
   controller: "nodelink_controller",
+  git_sha: "709f4c31c",
   label: "Node Not Found",
   name: "Node Not Found",
   description: "Node deleted or doesn't exist",
@@ -125,6 +143,7 @@ CREATE (notFound:State {
 
 CREATE (machineNotFound:State {
   controller: "nodelink_controller",
+  git_sha: "709f4c31c",
   label: "Machine Not Found",
   name: "No Matching Machine",
   description: "No Machine found matching Node's ProviderID or IP",
@@ -134,6 +153,7 @@ CREATE (machineNotFound:State {
 
 CREATE (nodeDeleting:State {
   controller: "nodelink_controller",
+  git_sha: "709f4c31c",
   label: "Node Deleting",
   name: "Node Being Deleted",
   description: "Node has DeletionTimestamp, skipping updates",

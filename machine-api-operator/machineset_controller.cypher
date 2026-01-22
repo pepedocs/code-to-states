@@ -1,5 +1,10 @@
-// MachineSet Controller State Machine - Pure State Graph
-// Generated from: pkg/controller/machineset/controller.go
+// ============================================================================
+// Generated from: machine-api-operator repository
+// Git SHA: 709f4c31caae6ea3a321b4d45bfe37319053bd84
+// Git Short: 709f4c31c
+// Commit: 2025-02-27 20:05:26 +0000 Merge pull request #1335 from theobarberbany/update-gcp-permissions
+// ============================================================================
+
 //
 // Purpose: Manages groups of Machines - ensures desired replica count
 // Scales up (creates Machines) or scales down (deletes Machines)
@@ -15,6 +20,7 @@
 // Entry states
 CREATE (initial:State {
   controller: "machineset_controller",
+  git_sha: "709f4c31c",
   label: "Initial",
   name: "MachineSet Event Received",
   description: "Reconcile triggered by MachineSet or Machine event",
@@ -23,6 +29,7 @@ CREATE (initial:State {
 
 CREATE (fetchingMachineSet:State {
   controller: "machineset_controller",
+  git_sha: "709f4c31c",
   label: "Fetch MachineSet",
   name: "Fetching MachineSet Resource",
   description: "Retrieving MachineSet from cluster",
@@ -31,6 +38,7 @@ CREATE (fetchingMachineSet:State {
 
 CREATE (checkingDeletion:State {
   controller: "machineset_controller",
+  git_sha: "709f4c31c",
   label: "Check Deletion",
   name: "Checking Deletion Timestamp",
   description: "Checking if MachineSet is being deleted",
@@ -39,6 +47,7 @@ CREATE (checkingDeletion:State {
 
 CREATE (checkingPause:State {
   controller: "machineset_controller",
+  git_sha: "709f4c31c",
   label: "Check Pause",
   name: "Checking Pause Status",
   description: "Checking if AuthoritativeAPI requires pausing",
@@ -48,6 +57,7 @@ CREATE (checkingPause:State {
 // Validation states
 CREATE (validatingMachineSet:State {
   controller: "machineset_controller",
+  git_sha: "709f4c31c",
   label: "Validate Spec",
   name: "Validating MachineSet Spec",
   description: "Validating selector and template labels",
@@ -56,6 +66,7 @@ CREATE (validatingMachineSet:State {
 
 CREATE (listingMachines:State {
   controller: "machineset_controller",
+  git_sha: "709f4c31c",
   label: "List Machines",
   name: "Listing All Machines",
   description: "Retrieving all Machines in namespace",
@@ -64,6 +75,7 @@ CREATE (listingMachines:State {
 
 CREATE (parsingSelectorLabels:State {
   controller: "machineset_controller",
+  git_sha: "709f4c31c",
   label: "Parse Selector",
   name: "Parsing Label Selector",
   description: "Converting MachineSet selector to label selector",
@@ -72,6 +84,7 @@ CREATE (parsingSelectorLabels:State {
 
 CREATE (validatingSelector:State {
   controller: "machineset_controller",
+  git_sha: "709f4c31c",
   label: "Validate Selector",
   name: "Validating Selector Matches Template",
   description: "Ensuring selector can match template labels",
@@ -81,6 +94,7 @@ CREATE (validatingSelector:State {
 // Machine filtering and adoption states
 CREATE (filteringMachines:State {
   controller: "machineset_controller",
+  git_sha: "709f4c31c",
   label: "Filter Machines",
   name: "Filtering Machines by Labels",
   description: "Filtering machines by selector, excluding deleting/mismatched",
@@ -89,6 +103,7 @@ CREATE (filteringMachines:State {
 
 CREATE (adoptingOrphans:State {
   controller: "machineset_controller",
+  git_sha: "709f4c31c",
   label: "Adopt Orphans",
   name: "Adopting Orphan Machines",
   description: "Taking ownership of matching machines without controller",
@@ -97,6 +112,7 @@ CREATE (adoptingOrphans:State {
 
 CREATE (sortingMachines:State {
   controller: "machineset_controller",
+  git_sha: "709f4c31c",
   label: "Sort Machines",
   name: "Sorting Machines by Age",
   description: "Sorting filtered machines from oldest to youngest",
@@ -106,6 +122,7 @@ CREATE (sortingMachines:State {
 // Replica sync states
 CREATE (calculatingDiff:State {
   controller: "machineset_controller",
+  git_sha: "709f4c31c",
   label: "Calculate Diff",
   name: "Calculating Replica Difference",
   description: "Comparing current vs desired replica count",
@@ -114,6 +131,7 @@ CREATE (calculatingDiff:State {
 
 CREATE (creatingMachines:State {
   controller: "machineset_controller",
+  git_sha: "709f4c31c",
   label: "Create Machines",
   name: "Creating New Machines",
   description: "Creating Machine resources to scale up",
@@ -122,6 +140,7 @@ CREATE (creatingMachines:State {
 
 CREATE (waitingForCreation:State {
   controller: "machineset_controller",
+  git_sha: "709f4c31c",
   label: "Wait Creation",
   name: "Waiting For Machine Creation",
   description: "Polling for created Machines to appear in API",
@@ -130,6 +149,7 @@ CREATE (waitingForCreation:State {
 
 CREATE (selectingMachinesToDelete:State {
   controller: "machineset_controller",
+  git_sha: "709f4c31c",
   label: "Select to Delete",
   name: "Selecting Machines to Delete",
   description: "Choosing which machines to delete based on delete policy",
@@ -138,6 +158,7 @@ CREATE (selectingMachinesToDelete:State {
 
 CREATE (deletingMachines:State {
   controller: "machineset_controller",
+  git_sha: "709f4c31c",
   label: "Delete Machines",
   name: "Deleting Excess Machines",
   description: "Deleting Machine resources to scale down",
@@ -146,6 +167,7 @@ CREATE (deletingMachines:State {
 
 CREATE (waitingForDeletion:State {
   controller: "machineset_controller",
+  git_sha: "709f4c31c",
   label: "Wait Deletion",
   name: "Waiting For Machine Deletion",
   description: "Polling for deleted Machines to have DeletionTimestamp set",
@@ -155,6 +177,7 @@ CREATE (waitingForDeletion:State {
 // Status update states
 CREATE (calculatingStatus:State {
   controller: "machineset_controller",
+  git_sha: "709f4c31c",
   label: "Calculate Status",
   name: "Calculating MachineSet Status",
   description: "Calculating replicas, ready replicas, available replicas",
@@ -163,6 +186,7 @@ CREATE (calculatingStatus:State {
 
 CREATE (updatingStatus:State {
   controller: "machineset_controller",
+  git_sha: "709f4c31c",
   label: "Update Status",
   name: "Updating MachineSet Status",
   description: "Persisting status with replica counts",
@@ -171,6 +195,7 @@ CREATE (updatingStatus:State {
 
 CREATE (checkingMinReadySeconds:State {
   controller: "machineset_controller",
+  git_sha: "709f4c31c",
   label: "Check MinReady",
   name: "Checking MinReadySeconds",
   description: "Checking if reconcile needed for MinReadySeconds clock skew",
@@ -180,6 +205,7 @@ CREATE (checkingMinReadySeconds:State {
 // Terminal states
 CREATE (completed:State {
   controller: "machineset_controller",
+  git_sha: "709f4c31c",
   label: "Completed",
   name: "Reconciliation Completed",
   description: "MachineSet replicas match desired count",
@@ -189,6 +215,7 @@ CREATE (completed:State {
 
 CREATE (notFound:State {
   controller: "machineset_controller",
+  git_sha: "709f4c31c",
   label: "Not Found",
   name: "MachineSet Not Found",
   description: "MachineSet deleted or doesn't exist",
@@ -198,6 +225,7 @@ CREATE (notFound:State {
 
 CREATE (deleting:State {
   controller: "machineset_controller",
+  git_sha: "709f4c31c",
   label: "Deleting",
   name: "MachineSet Being Deleted",
   description: "MachineSet has DeletionTimestamp, no action taken",
@@ -207,6 +235,7 @@ CREATE (deleting:State {
 
 CREATE (paused:State {
   controller: "machineset_controller",
+  git_sha: "709f4c31c",
   label: "Paused",
   name: "MachineSet Paused",
   description: "AuthoritativeAPI != MachineAPI, controller paused",

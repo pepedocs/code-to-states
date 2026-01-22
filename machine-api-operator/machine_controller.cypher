@@ -1,5 +1,10 @@
-// Machine Controller State Machine - Pure State Graph
-// Generated from: pkg/controller/machine/controller.go
+// ============================================================================
+// Generated from: machine-api-operator repository
+// Git SHA: 709f4c31caae6ea3a321b4d45bfe37319053bd84
+// Git Short: 709f4c31c
+// Commit: 2025-02-27 20:05:26 +0000 Merge pull request #1335 from theobarberbany/update-gcp-permissions
+// ============================================================================
+
 //
 // Structure:
 // - Nodes: States (what the controller is doing)
@@ -15,6 +20,7 @@
 // Entry and validation states
 CREATE (empty:State {
   controller: "machine_controller",
+  git_sha: "709f4c31c",
   label: "Initial",
   name: "Machine Created",
   description: "Machine resource created, entering first reconciliation",
@@ -23,6 +29,7 @@ CREATE (empty:State {
 
 CREATE (validating:State {
   controller: "machine_controller",
+  git_sha: "709f4c31c",
   label: "Validating",
   name: "Validating Machine Spec",
   description: "Checking cluster ID label and providerSpec are set",
@@ -31,6 +38,7 @@ CREATE (validating:State {
 
 CREATE (checkingPause:State {
   controller: "machine_controller",
+  git_sha: "709f4c31c",
   label: "Check Pause",
   name: "Checking Pause Status",
   description: "Checking if AuthoritativeAPI requires pausing reconciliation",
@@ -39,6 +47,7 @@ CREATE (checkingPause:State {
 
 CREATE (paused:State {
   controller: "machine_controller",
+  git_sha: "709f4c31c",
   label: "Paused",
   name: "Machine Paused",
   description: "Controller paused - AuthoritativeAPI is not MachineAPI",
@@ -48,6 +57,7 @@ CREATE (paused:State {
 
 CREATE (checkingFinalizer:State {
   controller: "machine_controller",
+  git_sha: "709f4c31c",
   label: "Check Finalizer",
   name: "Checking Finalizer Present",
   description: "Checking if machine.openshift.io finalizer is present",
@@ -56,6 +66,7 @@ CREATE (checkingFinalizer:State {
 
 CREATE (addingFinalizer:State {
   controller: "machine_controller",
+  git_sha: "709f4c31c",
   label: "Add Finalizer",
   name: "Adding Finalizer to Machine",
   description: "Adding machine.openshift.io finalizer for cleanup protection",
@@ -65,6 +76,7 @@ CREATE (addingFinalizer:State {
 // Deletion and phase check states
 CREATE (checkingDeletion:State {
   controller: "machine_controller",
+  git_sha: "709f4c31c",
   label: "Check Deletion",
   name: "Checking Deletion Request",
   description: "Checking if DeletionTimestamp is set on machine",
@@ -73,6 +85,7 @@ CREATE (checkingDeletion:State {
 
 CREATE (checkingFailed:State {
   controller: "machine_controller",
+  git_sha: "709f4c31c",
   label: "Check Failed Phase",
   name: "Checking If Machine Failed",
   description: "Checking if machine is already in Failed phase",
@@ -82,6 +95,7 @@ CREATE (checkingFailed:State {
 // Instance lifecycle states
 CREATE (checkingInstanceExists:State {
   controller: "machine_controller",
+  git_sha: "709f4c31c",
   label: "Check Cloud Instance",
   name: "Checking Cloud Instance Exists",
   description: "Calling actuator.Exists() to check if cloud instance exists",
@@ -90,6 +104,7 @@ CREATE (checkingInstanceExists:State {
 
 CREATE (checkingProvisioned:State {
   controller: "machine_controller",
+  git_sha: "709f4c31c",
   label: "Check Provisioned",
   name: "Checking Machine Provisioned Status",
   description: "Checking if machine has providerID or addresses set",
@@ -98,6 +113,7 @@ CREATE (checkingProvisioned:State {
 
 CREATE (creatingInstance:State {
   controller: "machine_controller",
+  git_sha: "709f4c31c",
   label: "Create Cloud Instance",
   name: "Creating Cloud Instance",
   description: "Calling actuator.Create() to create cloud instance",
@@ -106,6 +122,7 @@ CREATE (creatingInstance:State {
 
 CREATE (provisioning:State {
   controller: "machine_controller",
+  git_sha: "709f4c31c",
   label: "Provisioning",
   name: "Machine Provisioning",
   description: "Waiting for cloud instance creation to complete",
@@ -115,6 +132,7 @@ CREATE (provisioning:State {
 
 CREATE (updatingInstance:State {
   controller: "machine_controller",
+  git_sha: "709f4c31c",
   label: "Update Cloud Instance",
   name: "Updating Cloud Instance",
   description: "Calling actuator.Update() for idempotent cloud instance sync",
@@ -123,6 +141,7 @@ CREATE (updatingInstance:State {
 
 CREATE (checkingNode:State {
   controller: "machine_controller",
+  git_sha: "709f4c31c",
   label: "Check Node Link",
   name: "Checking Node Association",
   description: "Checking if Kubernetes node is linked via NodeRef",
@@ -131,6 +150,7 @@ CREATE (checkingNode:State {
 
 CREATE (provisioned:State {
   controller: "machine_controller",
+  git_sha: "709f4c31c",
   label: "Provisioned",
   name: "Machine Provisioned",
   description: "Instance exists with addresses, waiting for node link",
@@ -140,6 +160,7 @@ CREATE (provisioned:State {
 
 CREATE (running:State {
   controller: "machine_controller",
+  git_sha: "709f4c31c",
   label: "Running",
   name: "Machine Running",
   description: "Instance exists and Kubernetes node is linked",
@@ -150,6 +171,7 @@ CREATE (running:State {
 // Deletion flow states
 CREATE (deleting:State {
   controller: "machine_controller",
+  git_sha: "709f4c31c",
   label: "Deleting",
   name: "Machine Deleting",
   description: "Starting machine deletion process",
@@ -159,6 +181,7 @@ CREATE (deleting:State {
 
 CREATE (waitingForDrain:State {
   controller: "machine_controller",
+  git_sha: "709f4c31c",
   label: "Wait Drain",
   name: "Waiting For Node Drain",
   description: "Waiting for drain controller to set MachineDrained condition",
@@ -167,6 +190,7 @@ CREATE (waitingForDrain:State {
 
 CREATE (checkingPreTermHook:State {
   controller: "machine_controller",
+  git_sha: "709f4c31c",
   label: "Check PreTerm Hook",
   name: "Checking PreTerminate Hook",
   description: "Checking if PreTerminate lifecycle hooks are blocking deletion",
@@ -175,6 +199,7 @@ CREATE (checkingPreTermHook:State {
 
 CREATE (deletingInstance:State {
   controller: "machine_controller",
+  git_sha: "709f4c31c",
   label: "Delete Cloud Instance",
   name: "Deleting Cloud Instance",
   description: "Calling actuator.Delete() to delete cloud instance",
@@ -183,6 +208,7 @@ CREATE (deletingInstance:State {
 
 CREATE (checkingInstanceGone:State {
   controller: "machine_controller",
+  git_sha: "709f4c31c",
   label: "Verify Cloud Instance Deleted",
   name: "Verifying Cloud Instance Deletion",
   description: "Calling actuator.Exists() to verify cloud instance is deleted",
@@ -191,6 +217,7 @@ CREATE (checkingInstanceGone:State {
 
 CREATE (deletingNode:State {
   controller: "machine_controller",
+  git_sha: "709f4c31c",
   label: "Delete Node",
   name: "Deleting Kubernetes Node",
   description: "Deleting associated Kubernetes Node object",
@@ -199,6 +226,7 @@ CREATE (deletingNode:State {
 
 CREATE (removingFinalizer:State {
   controller: "machine_controller",
+  git_sha: "709f4c31c",
   label: "Remove Finalizer",
   name: "Removing Finalizer from Machine",
   description: "Removing finalizer to allow garbage collection",
@@ -208,6 +236,7 @@ CREATE (removingFinalizer:State {
 // Terminal states
 CREATE (failed:State {
   controller: "machine_controller",
+  git_sha: "709f4c31c",
   label: "Failed",
   name: "Machine Failed",
   description: "Terminal error state - manual intervention required",
@@ -218,6 +247,7 @@ CREATE (failed:State {
 
 CREATE (deleted:State {
   controller: "machine_controller",
+  git_sha: "709f4c31c",
   label: "Deleted",
   name: "Machine Deleted",
   description: "Machine successfully removed from cluster",

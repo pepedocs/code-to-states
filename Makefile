@@ -26,6 +26,7 @@ help:
 	@echo "       Machine controller:     MATCH (n:State {controller: 'machine_controller'})-[r]->(m) RETURN n, r, m"
 	@echo "       MachineSet controller:  MATCH (n:State {controller: 'machineset_controller'})-[r]->(m) RETURN n, r, m"
 	@echo "       Nodelink controller:    MATCH (n:State {controller: 'nodelink_controller'})-[r]->(m) RETURN n, r, m"
+	@echo "       Show git version:       MATCH (n:State) RETURN DISTINCT n.git_sha, n.controller"
 	@echo "  4. Run: make style (copy and apply in browser for better visualization)"
 
 start:
@@ -45,7 +46,7 @@ start:
 	@sleep 30
 	@echo ""
 	@echo "==> Loading cypher files..."
-	@for file in *.cypher; do \
+	@for file in machine-api-operator/*.cypher; do \
 		echo "  Loading $$file..."; \
 		podman exec -e NEO4J_USERNAME=neo4j -e NEO4J_PASSWORD=password $(CONTAINER_NAME) cypher-shell -u neo4j -p password -f /import/$$file 2>&1 | grep -v "Failed to invoke procedure" || true; \
 	done
@@ -62,6 +63,7 @@ start:
 	@echo "  Machine controller:     MATCH (n:State {controller: 'machine_controller'})-[r]->(m) RETURN n, r, m"
 	@echo "  MachineSet controller:  MATCH (n:State {controller: 'machineset_controller'})-[r]->(m) RETURN n, r, m"
 	@echo "  Nodelink controller:    MATCH (n:State {controller: 'nodelink_controller'})-[r]->(m) RETURN n, r, m"
+	@echo "  Show git version:       MATCH (n:State) RETURN DISTINCT n.git_sha as GitSHA, n.controller as Controller"
 	@echo ""
 	@echo "To apply better styling (first time only):"
 	@echo "  make style"
